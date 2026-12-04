@@ -1,0 +1,23 @@
+---
+title: 'Graues Wetter? Schau mal bei Sunescape vorbei.'
+publishedAt: '2026-12-04'
+summary: 'Sunescape hilft dir, sonnigere Ausflugsziele in der Nähe zu finden.'
+tags: ['Side Project', 'Angular', 'Leaflet', 'TypeScript', 'Weather API']
+author: 'Achmet Chakseven'
+---
+
+Wenn es in Nürnberg grau ist, frage ich mich oft: Gibt es in der Nähe mehr Sonne? Dafür habe ich **Sunescape** gebaut.
+
+Du wählst deinen Startort, einen Tag und deine gewünschte Fahrzeit. Sunescape vergleicht die Wettervorhersagen und zeigt mögliche Ziele auf einer Karte. Wenn wenig passt, schlägt die App auch einen anderen Tag oder eine längere Fahrt vor.
+
+[Sunescape ausprobieren](https://sunescape.chakseven.com)
+
+## Kurz zum Techstack
+
+- **Angular 21 und TypeScript** für die Web-App
+- **Leaflet** für die Karte
+- **Bright Sky / DWD** sowie **Visual Crossing** für Wetterdaten
+- **Vercel** für Deployment und geplante Backend-Aufrufe
+- **Playwright** für Browser- und Ansichtsprüfungen, unter anderem auf Handy und Tablet
+
+Die Playwright-Prüfungen decken zum Beispiel die Suche und mobile Ansichten mit 375, 414 und 768 Pixeln ab.

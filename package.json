@@ -18,8 +18,8 @@
     "next-mdx-remote": "^6.0.0",
     "onnxruntime-web": "^1.23.2",
     "postcss": "^8.4.35",
-    "react": "19.0.0-rc.1",
-    "react-dom": "19.0.0-rc.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
     "sugar-high": "^0.9.5",
     "tailwindcss": "4.0.0-alpha.13",
     "typescript": "5.3.3"
@@ -29,5 +29,8 @@
       "react": "$react",
       "react-dom": "$react-dom"
     }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
   }
 }

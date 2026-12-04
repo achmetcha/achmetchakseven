@@ -11,16 +11,16 @@ import { baseUrl } from './sitemap'
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Achmet Chakseven',
-    template: '%s | Next.js Portfolio Starter',
+    default: 'Achmet Chakseven · Software & Data Science',
+    template: '%s | Achmet Chakseven',
   },
-  description: 'This is my portfolio.',
+  description: 'Portfolio und Blog von Achmet Chakseven: Softwareentwicklung, Data Science und eigene Projekte.',
   openGraph: {
-    title: 'My Portfolio',
-    description: 'This is my portfolio.',
+    title: 'Achmet Chakseven · Software & Data Science',
+    description: 'Portfolio und Blog von Achmet Chakseven.',
     url: baseUrl,
     siteName: 'My Portfolio',
-    locale: 'en_US',
+    locale: 'de_DE',
     type: 'website',
   },
   robots: {
@@ -45,7 +45,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="de"
       suppressHydrationWarning
       className={cx(
         'text-black bg-white dark:text-white dark:bg-black',

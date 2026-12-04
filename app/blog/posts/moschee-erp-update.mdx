@@ -1,0 +1,50 @@
+---
+title: 'Moschee-ERP Update: Aus dem Prototyp ist ein richtiges Werkzeug geworden'
+publishedAt: '2026-08-15'
+summary: 'Das Mini-ERP für unseren Moschee-Jugendverein hat jetzt ein Finanz-Dashboard, eine Küchenansicht, Lagerwarnungen, eine Produktverwaltung und ein Rollenkonzept. Es läuft live und wird jedes Wochenende benutzt.'
+tags: ['Next.js', 'React', 'Supabase', 'Full-stack', 'Web Dev', 'ERP']
+author: 'Achmet Chakseven'
+---
+
+Im letzten Post habe ich erzählt, wie ich angefangen habe, ein System für unseren Moschee-Jugendverein zu bauen. Damals war es eine Idee und eine Bestellabwicklung, die gerade so lief. Inzwischen ist mehr daraus geworden. Ich nenne es ERP, auch wenn es ein kleines ist.
+
+Angefangen hat es als Kasse für unsere Essensverkäufe. Heute nutzen wir es auch für Finanzen, Küche, Lager und Speisekarte, und zwar im echten Betrieb.
+
+## Was neu dazugekommen ist
+
+### Kassenbuch und Finanz-Dashboard
+
+Die Buchhalter des Jugendvereins haben mich um diese Features gebeten:
+
+- Mehrere Buchungen auf einmal erfassen, statt jeden Euro einzeln einzutippen
+- Eine Buchungshistorie, die sich nach Datum, Kategorie und Person filtern lässt
+- Ein Dashboard mit den Einnahmen pro Monat und pro Kalenderwoche
+- Einen CSV-Export pro Kalenderwoche, für den Steuerberater oder die Ablage
+
+### Küchen-Dashboard
+
+- Neue Bestellungen erscheinen sofort in der Ansicht
+- Den Status ändert man mit einem Klick, von *In Zubereitung* auf *Erledigt*
+- Der Lagerbestand steht direkt daneben
+
+### Inventarkontrolle
+
+- Zutaten und Vorräte werden an einer Stelle verwaltet
+- Das System warnt automatisch, wenn der Bestand leer geht
+- Ist eine Zutat aufgebraucht, zum Beispiel das Toastbrot, bekomme ich automatisch eine E-Mail
+
+### Produkt- und Sortimentsverwaltung
+
+Wenn der Verein ein neues Produkt aufnehmen oder einen Preis ändern will, kann er das ab sofort selbst machen. Ich muss dafür kein SQL mehr von Hand ausführen.
+
+- Produktverwaltung: Neue Speisen, Getränke und Merch-Artikel anlegen, inklusive Bild-Upload
+- Sortimentsverwaltung: Preise ändern, Produkte vorübergehend aus- und wieder einblenden oder ganz löschen
+
+## Technische Notizen
+
+- Das Rollenkonzept setze ich mit Row Level Security (RLS) in Postgres um. Das funktioniert gut und sicher.
+- Die Bilder werden über Supabase Storage hochgeladen. Die Uploads sind stabil und optimiert (WebP).
+
+---
+
+Bist du selbst in einem Verein oder einer Community aktiv und kennst ähnliche Probleme? Schreib mir gern. Ich erzähle dir mehr über die Architektur oder einzelne Komponenten.

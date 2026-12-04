@@ -1,3 +1,4 @@
-onlyBuiltDependencies:
-  - '@vercel/speed-insights'
-  - sharp
+allowBuilds:
+  '@vercel/speed-insights': true
+  protobufjs: true
+  sharp: true
