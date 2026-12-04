@@ -2,3 +2,7 @@ allowBuilds:
   '@vercel/speed-insights': true
   protobufjs: true
   sharp: true
+
+overrides:
+  react: $react
+  react-dom: $react-dom
