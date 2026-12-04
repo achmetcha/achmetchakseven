@@ -49,8 +49,8 @@ export function DigitRecognizer() {
     const ctx = canvas.getContext('2d', { willReadFrequently: true })
     if (!ctx) return
 
-    canvas.width = 280
-    canvas.height = 280
+    canvas.width = 344
+    canvas.height = 344
 
     ctx.fillStyle = 'white'
     ctx.fillRect(0, 0, canvas.width, canvas.height)
@@ -58,7 +58,7 @@ export function DigitRecognizer() {
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
     ctx.strokeStyle = 'black'
-    ctx.lineWidth = 25
+    ctx.lineWidth = 31
   }, [])
 
   // --- ZEICHNEN LOGIK ---
@@ -82,11 +82,11 @@ export function DigitRecognizer() {
     let x, y
 
     if ('touches' in e) {
-      x = e.touches[0].clientX - rect.left
-      y = e.touches[0].clientY - rect.top
+      x = (e.touches[0].clientX - rect.left) * (canvas.width / rect.width)
+      y = (e.touches[0].clientY - rect.top) * (canvas.height / rect.height)
     } else {
-      x = (e as React.MouseEvent).clientX - rect.left
-      y = (e as React.MouseEvent).clientY - rect.top
+      x = ((e as React.MouseEvent).clientX - rect.left) * (canvas.width / rect.width)
+      y = ((e as React.MouseEvent).clientY - rect.top) * (canvas.height / rect.height)
     }
 
     ctx.lineTo(x, y)
@@ -231,33 +231,33 @@ export function DigitRecognizer() {
   }
 
   return (
-    <div className="w-full max-w-md mx-auto bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden relative font-sans">
+    <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)] font-sans">
 
       {/* Header */}
-      <div className="bg-neutral-50 dark:bg-neutral-800/50 p-4 border-b border-neutral-200 dark:border-neutral-800 flex justify-between items-center">
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--accent-soft)] p-4">
         <div className="flex items-center gap-2">
-          <BrainCircuit className="w-5 h-5 text-neutral-600 dark:text-neutral-400" />
-          <span className="font-bold text-neutral-800 dark:text-neutral-100 text-sm">PyTorch ONNX Modell</span>
+          <BrainCircuit className="h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+          <span className="text-sm font-semibold text-[var(--ink)]">PyTorch ONNX-Modell</span>
         </div>
-        <div className={`text-[10px] font-mono px-2 py-0.5 rounded flex items-center gap-1 ${session ? 'text-green-600 bg-green-100 dark:bg-green-900/20' : 'text-yellow-600 bg-yellow-100'}`}>
+        <div className={`flex shrink-0 items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2 py-1 text-[10px] font-medium tracking-wide ${session ? 'text-[var(--accent)]' : 'text-[var(--muted)]'}`}>
           {session ? (
             <>
-              <CheckCircle2 className="w-3 h-3" />
-              <span>READY</span>
+              <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+              <span>Bereit</span>
             </>
           ) : (
             <>
-              <Loader2 className="w-3 h-3 animate-spin" />
-              <span>LOADING</span>
+              <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+              <span>Lädt</span>
             </>
           )}
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="p-6 flex flex-col items-center gap-6 relative">
+      <div className="relative flex flex-col items-center gap-5 p-4 sm:p-6">
 
-        <div className="relative group p-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg">
+        <div className="relative w-full max-w-[352px] rounded-lg bg-[var(--accent-soft)] p-1.5">
           <canvas
             ref={canvasRef}
             onMouseDown={startDrawing}
@@ -267,21 +267,21 @@ export function DigitRecognizer() {
             onTouchStart={startDrawing}
             onTouchEnd={stopDrawing}
             onTouchMove={draw}
-            className={`rounded border border-neutral-200 dark:border-neutral-700 cursor-crosshair touch-none bg-white ${isProcessing ? 'blur-[2px] opacity-50' : ''}`}
-            style={{ width: '280px', height: '280px', touchAction: 'none' }}
+            className={`block aspect-square w-full max-w-[344px] cursor-crosshair touch-none rounded border border-[var(--line)] bg-white ${isProcessing ? 'blur-[2px] opacity-50' : ''}`}
+            style={{ touchAction: 'none' }}
           />
           {!isDrawing && !result && !isProcessing && (
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none text-neutral-400 text-sm">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-[var(--muted)]">
               Zeichne eine Ziffer (0-9)
             </div>
           )}
         </div>
 
-        <div className="flex gap-4 w-full justify-center">
+        <div className="flex w-full flex-wrap justify-center gap-3">
           <button
             onClick={clearCanvas}
             disabled={isProcessing}
-            className="flex items-center px-4 py-2 text-sm font-medium text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200 transition-colors disabled:opacity-50"
+            className="inline-flex min-h-11 items-center rounded-md border border-[var(--line)] px-4 text-sm font-medium text-[var(--muted)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Eraser className="w-4 h-4 mr-2" />
             Reset
@@ -289,7 +289,7 @@ export function DigitRecognizer() {
           <button
             onClick={predictDigit}
             disabled={isProcessing || !session}
-            className="flex items-center px-6 py-2 text-sm font-medium text-white bg-neutral-900 dark:bg-white dark:text-black rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex min-h-11 items-center rounded-md bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--on-accent)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isProcessing ? 'Berechne...' : 'Erkennen'}
             {!isProcessing && <Scan className="w-4 h-4 ml-2" />}
@@ -299,8 +299,8 @@ export function DigitRecognizer() {
 
       {/* LOGS OVERLAY */}
       {isProcessing && (
-        <div className="absolute inset-0 bg-neutral-900/95 z-20 flex flex-col items-center justify-center p-6 font-mono">
-          <div className="text-[10px] text-green-500 space-y-1 h-32 overflow-hidden border-l border-green-500/30 pl-3 font-mono">
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[var(--overlay-bg)] p-6 font-mono">
+          <div className="h-32 space-y-1 overflow-hidden border-l border-[var(--accent)]/40 pl-3 text-[10px] text-[var(--accent)]">
             {logs.map((log, i) => (
               <p key={i} className="animate-fade-in">{`> ${log}`}</p>
             ))}
@@ -310,18 +310,18 @@ export function DigitRecognizer() {
 
       {/* RESULT OVERLAY */}
       {result !== null && !isProcessing && (
-        <div className="absolute inset-0 bg-white/95 dark:bg-neutral-900/95 z-20 flex flex-col items-center justify-center animate-in fade-in zoom-in duration-300">
-          <CheckCircle2 className="w-12 h-12 text-green-500 mb-4" />
-          <h4 className="text-xs text-neutral-500 uppercase tracking-widest font-medium">Prediction</h4>
-          <div className="text-8xl font-black text-neutral-900 dark:text-white my-2 tracking-tighter">
+        <div className="absolute inset-0 z-20 flex animate-in flex-col items-center justify-center bg-[var(--surface-overlay)] p-6 text-center fade-in zoom-in duration-300">
+          <CheckCircle2 className="mb-4 h-12 w-12 text-[var(--accent)]" aria-hidden="true" />
+          <h4 className="text-xs font-medium uppercase tracking-widest text-[var(--muted)]">Erkannt</h4>
+          <div className="my-2 text-8xl font-bold tracking-tighter text-[var(--ink)]">
             {result}
           </div>
-          <p className="text-neutral-500 text-sm mb-6">
-            Confidence: <span className="text-green-600 font-mono font-bold">{confidence}%</span>
+          <p className="mb-6 text-sm text-[var(--muted)]">
+            Trefferquote: <span className="font-mono font-bold text-[var(--accent)]">{confidence}%</span>
           </p>
           <button
             onClick={clearCanvas}
-            className="flex items-center px-6 py-2 border border-neutral-200 dark:border-neutral-700 rounded-full hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-sm"
+            className="inline-flex min-h-11 items-center rounded-md border border-[var(--line)] px-5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--accent-soft)]"
           >
             <RotateCcw className="w-3 h-3 mr-2" />
             Nochmal
