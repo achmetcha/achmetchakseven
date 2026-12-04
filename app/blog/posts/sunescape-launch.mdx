@@ -2,7 +2,7 @@
 title: 'Graues Wetter? Schau mal bei Sunescape vorbei.'
 publishedAt: '2026-12-04'
 summary: 'Sunescape hilft dir, sonnigere Ausflugsziele in der Nähe zu finden.'
-tags: ['Side Project', 'Angular', 'Leaflet', 'TypeScript', 'Weather API']
+tags: ['Side Project', 'Angular', 'Spring Boot', 'Render', 'Vercel']
 author: 'Achmet Chakseven'
 ---
 
@@ -14,10 +14,8 @@ Du wählst deinen Startort, einen Tag und deine gewünschte Fahrzeit. Sunescape 
 
 ## Kurz zum Techstack
 
-- **Angular 21 und TypeScript** für die Web-App
-- **Leaflet** für die Karte
-- **Bright Sky / DWD** sowie **Visual Crossing** für Wetterdaten
-- **Vercel** für Deployment und geplante Backend-Aufrufe
-- **Playwright** für Browser- und Ansichtsprüfungen, unter anderem auf Handy und Tablet
-
-Die Playwright-Prüfungen decken zum Beispiel die Suche und mobile Ansichten mit 375, 414 und 768 Pixeln ab.
+- **Frontend:** Angular 21 und TypeScript, mit Leaflet und OpenStreetMap für die Karte; gehostet auf Vercel.
+- **Backend:** Java 21 mit Spring Boot, als Docker-Service auf Render.
+- **Wetter:** Bright Sky liefert DWD-Stundendaten zu Sonne, Wolken und Niederschlag. Visual Crossing ergänzt UV-Index und Tageshöchsttemperatur.
+- **Fahrzeit:** OpenRouteService berechnet Autofahrzeiten. Wenn der Dienst ausfällt oder sein Kontingent erreicht ist, nutzt Sunescape eine Entfernungs-Schätzung.
+- **Betrieb und Tests:** Vercel hostet das Frontend und pingt Render per Schedule alle 15 Minuten von 06:00 bis 21:45 Uhr sowie noch einmal um 22:00 Uhr (Berliner Zeit). Jest und Pact prüfen den API-Vertrag, Maven führt Backend-Tests aus und Playwright prüft die Bedienung im Browser und auf verschiedenen Bildschirmgrößen.
